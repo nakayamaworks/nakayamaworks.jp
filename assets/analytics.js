@@ -4,6 +4,7 @@
   if (window.NakayamaAnalytics) return;
 
   const measurementId = "G-3HKCSYJCX7";
+  const googleTagId = "GTM-PCV9RPP7";
   const storageKey = "nw-analytics-consent-v1";
   const preferenceLifetime = 180 * 24 * 60 * 60 * 1000;
   const production = location.protocol === "https:" &&
@@ -74,19 +75,16 @@
       ad_user_data: "denied", ad_personalization: "denied"
     });
     gtag("consent", "update", {analytics_storage: "granted"});
-    gtag("set", {page_location: pageLocation, page_referrer: pageReferrer,
-      allow_google_signals: false, allow_ad_personalization_signals: false});
-    gtag("js", new Date());
-    gtag("config", measurementId, {
-      send_page_view: false, page_location: pageLocation, page_referrer: pageReferrer,
+    gtag("set", {page_location: pageLocation, page_referrer: pageReferrer, site_section: section,
       allow_google_signals: false, allow_ad_personalization_signals: false,
-      cookie_expires: 180 * 24 * 60 * 60, cookie_flags: "SameSite=Lax;Secure"
-    });
-    send("page_view", {page_title: document.title});
+      cookie_expires: 180 * 24 * 60 * 60, cookie_flags: "SameSite=Lax;Secure"});
+    gtag("js", new Date());
+    // GA issued this Google tag container, which configures the destination and
+    // sends its own page_view. An additional config/page_view would count twice.
     const script = document.createElement("script");
     script.async = true;
     script.referrerPolicy = "origin";
-    script.src = "https://www.googletagmanager.com/gtag/js?id=" + measurementId;
+    script.src = "https://www.googletagmanager.com/gtm.js?id=" + googleTagId;
     document.head.appendChild(script);
   }
 

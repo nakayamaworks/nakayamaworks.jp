@@ -67,20 +67,19 @@ test("no Google script or events before permission or after declining", () => {
   assert.equal(page.panel.hidden, false);
 });
 
-test("permission loads one tag and one page view with safe URLs and advertising off", () => {
+test("permission loads the issued tag once without duplicating its automatic page view", () => {
   const page = fixture({href: "https://nakayamaworks.jp/subscription_payment_complete.html?session_id=secret&rid=reservation&email=a%40b.com&utm_source=newsletter&utm_medium=email#private"});
   page.allow();
   page.allow();
   assert.equal(page.scripts().length, 1);
-  assert.equal(page.scripts()[0].src, "https://www.googletagmanager.com/gtag/js?id=" + id);
-  assert.equal(page.events().filter(event => event[1] === "page_view").length, 1);
-  const config = page.commands().find(command => command[0] === "config");
-  assert.equal(config[1], id);
-  assert.equal(config[2].send_page_view, false);
-  assert.equal(config[2].allow_google_signals, false);
-  assert.equal(config[2].allow_ad_personalization_signals, false);
-  assert.equal(config[2].page_location, "https://nakayamaworks.jp/subscription_payment_complete.html?utm_source=newsletter&utm_medium=email");
-  assert.equal(config[2].page_referrer, "https://example.com/from");
+  assert.equal(page.scripts()[0].src, "https://www.googletagmanager.com/gtm.js?id=GTM-PCV9RPP7");
+  assert.equal(page.events().filter(event => event[1] === "page_view").length, 0);
+  assert.equal(page.commands().filter(command => command[0] === "config").length, 0);
+  const defaultsForTag = page.commands().find(command => command[0] === "set")[1];
+  assert.equal(defaultsForTag.allow_google_signals, false);
+  assert.equal(defaultsForTag.allow_ad_personalization_signals, false);
+  assert.equal(defaultsForTag.page_location, "https://nakayamaworks.jp/subscription_payment_complete.html?utm_source=newsletter&utm_medium=email");
+  assert.equal(defaultsForTag.page_referrer, "https://example.com/from");
   const payload = JSON.stringify(page.commands());
   for (const secret of ["session_id", "reservation", "private", "a%40b.com"]) assert.equal(payload.includes(secret), false);
   const defaults = page.commands().find(command => command[0] === "consent" && command[1] === "default");
@@ -97,8 +96,8 @@ test("clicks and lead events contain no contact contents or destination tokens",
   page.click("https://checkout.stripe.com/c/pay/private-token?rid=secret");
   page.click("https://nakayamaworks.jp/privacy.html");
   page.window.NakayamaAnalytics.trackLead();
-  assert.deepEqual(Array.from(page.events(), event => event[1]), ["page_view", "app_store_click", "contact_click", "contact_click", "click", "generate_lead"]);
-  assert.equal(page.events()[3][2].contact_method, "line");
+  assert.deepEqual(Array.from(page.events(), event => event[1]), ["app_store_click", "contact_click", "contact_click", "click", "generate_lead"]);
+  assert.equal(page.events()[2][2].contact_method, "line");
   assert.equal(page.events().at(-1)[2].form_id, "portfolioContactForm");
   const payload = JSON.stringify(page.events());
   for (const secret of ["private@example", "private-message", "private-token", "rid=secret"]) assert.equal(payload.includes(secret), false);
@@ -144,7 +143,7 @@ test("every published HTML page loads analytics exactly once with a valid locali
   assert.ok(pages.length >= 77);
   for (const name of pages) {
     const html = fs.readFileSync(path.join(root, name), "utf8");
-    assert.equal((html.match(/src="\/assets\/analytics\.js\?v=20261201"/g) || []).length, 1, name);
+    assert.equal((html.match(/src="\/assets\/analytics\.js\?v=20261201-2"/g) || []).length, 1, name);
     assert.ok(html.indexOf("/assets/analytics.js") < html.indexOf("</head>"), name);
     const lang = html.match(/<html lang="([^"]+)"/)[1];
     const page = fixture({href:"https://nakayamaworks.jp/" + name, lang});
