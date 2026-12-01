@@ -24,7 +24,7 @@
   <meta name="twitter:title" content="Nakayama Works｜沖縄から、ITと音楽を。">
   <meta name="twitter:description" content="沖縄を拠点に、自社製品・サービスの開発、Webサイト・業務システム制作と、ソロギター演奏「わたりどり」を展開するNakayama Worksの公式サイトです。">
   <meta name="twitter:image" content="https://nakayamaworks.jp/assets/site/images/og-nakayama-works.jpg">
-  <link rel="stylesheet" href="/assets/site/styles.css?v=20261201-corporate-1">
+  <link rel="stylesheet" href="/assets/site/styles.css?v=20261201-corporate-2">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -74,6 +74,7 @@
 }
   </script>
   <script defer src="/assets/analytics.js?v=20261201-2"></script>
+  <script defer src="/assets/site/navigation.js?v=20261201-corporate-2"></script>
 </head>
 <body class="">
 <a class="skip-link" href="#main">本文へ移動</a>
@@ -89,8 +90,8 @@
 <a href="#contact" class="nav-contact">お問い合わせ</a>
 </nav>
 <details class="mobile-menu">
-<summary><span class="menu-bars" aria-hidden="true"></span>メニュー</summary>
-<nav aria-label="モバイルメニュー">
+<summary aria-controls="mobile-navigation"><span class="menu-bars" aria-hidden="true"></span><span class="menu-label">メニュー</span></summary>
+<nav id="mobile-navigation" aria-label="モバイルメニュー">
 <a href="/" aria-current="page">TOP</a>
 <a href="/it/">IT・デジタル事業</a>
 <a href="/wataridori/">音楽事業｜わたりどり</a>
@@ -101,7 +102,6 @@
 </header>
 <main id="main">
 <section class="wrap home-intro">
-<p class="eyebrow">NAKAYAMA WORKS</p>
 <h1>沖縄から、ITと音楽を。</h1>
 <p class="lead">自社製品・サービスの開発と、Web・業務システムの制作。<br>そして、ナイロン弦ギターによる生演奏をお届けします。</p>
 </section>
@@ -113,7 +113,6 @@
 <img class="visual-app visual-second" src="/self-session-maker/assets/app-session-dark.png" width="1206" height="2622" alt="実際のプレイヤー画面">
 </figure>
 <div class="business-copy">
-<p class="eyebrow">IT & DIGITAL</p>
 <h2>IT・デジタル事業</h2>
 <p>自社製品・サービスの開発・展開と、Webサイト・業務システム・iOSアプリの制作。</p>
 <a href="/it/" class="business-link">製品・開発のご案内</a>
@@ -124,35 +123,25 @@
 <img src="/wataridori/assets/wataridori-playing.jpg" width="1400" height="1050" alt="ギターを演奏するわたりどり">
 </figure>
 <div class="business-copy">
-<p class="eyebrow">MUSIC</p>
 <h2>音楽事業｜わたりどり</h2>
 <p>ナイロン弦ギターによるソロ演奏。ホテルの定期演奏、施設・各種催しへの出演。</p>
 <a href="/wataridori/" class="business-link">演奏動画・出演のご案内</a>
 </div>
 </article>
 </section>
-<section class="section wrap" id="new-product">
-<div class="new-release" id="dokusouka">
-<div>
-<p class="eyebrow">NEW RELEASE ／ 自社開発・販売製品</p>
-<div class="release-brand">
-<img src="/self-session-maker/assets/app-icon.png" width="512" height="512" alt="">
-<h2>Band Session Maker</h2>
+<section class="section wrap home-news" id="news">
+<div class="section-title">
+<h2>お知らせ</h2>
 </div>
-<p class="release-date">2026年12月1日 正式リリース</p>
-<h3>自分のパートを下げて、<br>バンドの音と練習する。</h3>
-<p>曲を6パートに分離。ミックス調整や区間リピートで、いつもの曲を日々の練習に。</p>
-<div class="release-actions">
-<a href="https://apps.apple.com/jp/app/band-session-maker/id6829585845" class="store" target="_blank" rel="noopener noreferrer">
-<img src="/self-session-maker/assets/app-store-badge-ja.svg" width="150" height="50" alt="App Storeからダウンロード">
-</a>
-<a href="https://nakayamaworks.jp/self-session-maker/" class="text-link" target="_blank" rel="noopener noreferrer">製品サイトを見る</a>
+<div class="news">
+<div class="news-row"><time datetime="2026-12-01">2026.12.01</time><span class="news-tag">事業のお知らせ</span>
+<p>Nakayama Worksとして本格的に事業を開始しました。</p>
 </div>
+<div class="news-row"><time datetime="2026-12-01">2026.12.01</time><span class="news-tag">製品のお知らせ</span>
+<p>
+<a href="https://nakayamaworks.jp/self-session-maker/" class="" target="_blank" rel="noopener noreferrer">Band Session Makerを正式リリースしました。</a>
+</p>
 </div>
-<figure class="release-screens">
-<img src="/self-session-maker/assets/screens/ja/01-six-parts.webp" width="554" height="1200" alt="実際のミックス画面">
-<img src="/self-session-maker/assets/app-session-dark.png" width="1206" height="2622" alt="実際のプレイヤー画面">
-</figure>
 </div>
 </section>
 <section class="section wrap" id="products" style="padding-top:0">
@@ -163,11 +152,11 @@
 </p>
 </div>
 <div class="lineup-grid">
-<article class="lineup-card lineup-bsm">
+<article class="lineup-card lineup-bsm" id="new-product">
 <a class="lineup-logo" href="/it/#new-product">
 <img src="/self-session-maker/assets/app-icon.png" alt="Band Session Makerのロゴ" width="512" height="512">
 </a>
-<div class="lineup-copy">
+<div class="lineup-copy" id="dokusouka">
 <h3>
 <a href="/it/#new-product" class="">Band Session Maker</a>
 </h3>
@@ -225,32 +214,6 @@
 </article>
 </div>
 </section>
-<section class="section wrap music-introduction" style="padding-top:5px">
-<figure>
-<img src="/wataridori/assets/wataridori-profile.jpg" width="1100" height="825" alt="ナイロン弦ギターを持つわたりどり">
-</figure>
-<div>
-<p class="eyebrow brown">音楽事業｜わたりどり</p>
-<h2>くつろぎの時間に、<br>ギターの生演奏を。</h2>
-<p>ホテル・ラウンジの定期演奏を中心に、高齢者施設や各種催しへの出演をご相談いただけます。沖縄の名曲・民謡やポップスなどを、ナイロン弦ギターで演奏します。</p>
-<a href="/wataridori/" class="button brown">演奏動画・出演案内を見る</a>
-</div>
-</section>
-<section class="section wrap">
-<div class="section-title">
-<h2>お知らせ</h2>
-</div>
-<div class="news">
-<div class="news-row"><time datetime="2026-12-01">2026.12.01</time><span class="news-tag">事業のお知らせ</span>
-<p>Nakayama Worksとして本格的に事業を開始しました。</p>
-</div>
-<div class="news-row"><time datetime="2026-12-01">2026.12.01</time><span class="news-tag">製品のお知らせ</span>
-<p>
-<a href="https://nakayamaworks.jp/self-session-maker/" class="" target="_blank" rel="noopener noreferrer">Band Session Makerを正式リリースしました。</a>
-</p>
-</div>
-</div>
-</section>
 <section class="section wrap about-grid" id="about" style="padding-top:5px">
 <div>
 <p class="eyebrow">ABOUT</p>
@@ -277,31 +240,33 @@
 </dd>
 </dl>
 </section>
-<section class="contact-band" id="contact">
+<section class="contact-band home-contact" id="contact">
 <div class="wrap">
-<div>
 <h2>ご相談・お問い合わせ</h2>
-<p>製品・開発のご相談、演奏のご依頼をメールで承ります。</p>
+<p>製品のサポート、制作・開発のご相談、演奏のご依頼を承ります。</p>
+<div class="contact-options">
+<div class="contact-option">
+<h3>製品サポート</h3>
+<p>アプリやサービスの使い方、不具合について。</p>
+<a href="/self-session-maker/support.html#contact" class="button secondary">Band Session Makerのサポート</a>
+<a href="mailto:contact@nakayamaworks.jp?subject=Nakayama%20Works%20%E8%A3%BD%E5%93%81%E3%81%AE%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B" class="text-link">その他の製品のお問い合わせ</a>
 </div>
-<div class="actions">
-<a href="mailto:contact@nakayamaworks.jp?subject=Nakayama%20Works%20IT%E3%83%BB%E3%83%87%E3%82%B8%E3%82%BF%E3%83%AB%E4%BA%8B%E6%A5%AD%E3%81%AE%E3%81%94%E7%9B%B8%E8%AB%87" class="button">IT・製品のご相談</a>
-<a href="mailto:contact@nakayamaworks.jp?subject=%E3%82%8F%E3%81%9F%E3%82%8A%E3%81%A9%E3%82%8A%20%E5%87%BA%E6%BC%94%E3%81%AE%E3%81%94%E7%9B%B8%E8%AB%87" class="button brown">演奏のご相談</a>
+<div class="contact-option">
+<h3>制作・開発のご相談</h3>
+<p>Webサイト・業務システム・iOSアプリの制作について。</p>
+<a href="mailto:contact@nakayamaworks.jp?subject=Nakayama%20Works%20%E5%88%B6%E4%BD%9C%E3%83%BB%E9%96%8B%E7%99%BA%E3%81%AE%E3%81%94%E7%9B%B8%E8%AB%87" class="button">メールで開発を相談する</a>
+</div>
+<div class="contact-option">
+<h3>演奏のご依頼・ご相談</h3>
+<p>ホテル・施設・各種催しでのギター演奏について。</p>
+<a href="mailto:contact@nakayamaworks.jp?subject=%E3%82%8F%E3%81%9F%E3%82%8A%E3%81%A9%E3%82%8A%20%E5%87%BA%E6%BC%94%E3%81%AE%E3%81%94%E7%9B%B8%E8%AB%87" class="button brown">メールで演奏を相談する</a>
+</div>
 </div>
 </div>
 </section>
 </main>
 <footer class="footer">
 <div class="wrap">
-<div class="footer-main">
-<a href="/" class="brand official-brand">
-<img class="official-logo" src="/assets/images/common/brand-logo.png" width="1280" height="300" alt="Nakayama Works">
-</a>
-<nav class="footer-nav" aria-label="フッターメニュー">
-<a href="/it/" class="">IT・デジタル事業</a>
-<a href="/wataridori/" class="">音楽事業｜わたりどり</a>
-<a href="/#about" class="">事業概要</a>
-</nav>
-</div>
 <div class="footer-bottom">
 <p>© 2026 Nakayama Works</p>
 <p>
