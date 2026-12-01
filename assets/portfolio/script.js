@@ -118,6 +118,7 @@
       if (!result || result.ok !== true) throw new Error("rejected");
       form.reset();
       showStatus("送信しました。通常1〜2営業日以内にご連絡します。", "success");
+      if (window.NakayamaAnalytics) window.NakayamaAnalytics.trackLead();
     } catch (_) {
       showStatus("送信できませんでした。LINEまたは contact@nakayamaworks.jp へご連絡ください。", "error");
     } finally {
