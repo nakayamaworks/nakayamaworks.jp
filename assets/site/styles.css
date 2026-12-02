@@ -130,9 +130,7 @@ section[id] {scroll-margin-top:20px}
 .scene-sub p {font-size:0.9375rem;color:var(--muted)}
 .video-layout {max-width:800px;margin-inline:auto}
 .performance-video {margin-top:24px}
-.video-link {position:relative;display:block}
-.video-link img {aspect-ratio:16/9;object-fit:cover;width:100%;object-position:50% 45%;border-radius:3px}
-.video-play {position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:62px;height:62px;display:grid;place-items:center;border-radius:50%;background:#ffffffee;color:var(--brown);font-size:1.5rem;padding-left:4px}
+.video-frame {display:block;width:100%;height:auto;aspect-ratio:16/9;min-height:200px;border:0;border-radius:3px;background:#111}
 .video-layout h2 {font-size:1.75rem;margin:7px 0 15px}
 .video-layout p {font-size:1rem;color:var(--muted)}
 .caption {font-size:0.8125rem!important;color:var(--muted);margin-top:10px}
