@@ -138,10 +138,22 @@ test("local and preview origins never send production analytics", () => {
   }
 });
 
-test("every published HTML page loads analytics exactly once with a valid localized notice", () => {
+const portfolioPage = "portfolio/index.html";
+
+test("the unlisted recruiting portfolio stays noindex and loads only its local UI script", () => {
+  const html = fs.readFileSync(path.join(root, portfolioPage), "utf8");
+  assert.match(html, /<meta name="robots" content="noindex, nofollow, noarchive">/);
+  assert.match(html, /<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">/);
+  assert.deepEqual(html.match(/<script\b[^>]*>/gi), ['<script src="page.js" defer>']);
+  assert.doesNotMatch(html, /analytics\.js|googletagmanager|google-analytics/i);
+  assert.doesNotMatch(fs.readFileSync(path.join(root, "sitemap.xml"), "utf8"), /\/portfolio(?:\/|<)/);
+});
+
+test("every public site page outside the unlisted portfolio loads analytics exactly once with a valid localized notice", () => {
   const pages = execFileSync("git", ["ls-files", "-z", "*.html"], {cwd:root, encoding:"utf8"}).split("\0").filter(Boolean);
   assert.ok(pages.length >= 77);
   for (const name of pages) {
+    if (name === portfolioPage) continue; // Separate privacy contract above.
     const html = fs.readFileSync(path.join(root, name), "utf8");
     assert.equal((html.match(/src="\/assets\/analytics\.js\?v=20261201-2"/g) || []).length, 1, name);
     assert.ok(html.indexOf("/assets/analytics.js") < html.indexOf("</head>"), name);
