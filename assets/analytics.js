@@ -33,6 +33,7 @@
   let started = false;
   let panel;
   let settings;
+  let returnToSettings = false;
 
   try {
     const saved = JSON.parse(localStorage.getItem(storageKey));
@@ -113,10 +114,13 @@
     else clearCookies();
     panel.hidden = true;
     settings.setAttribute("aria-expanded", "false");
-    settings.focus({preventScroll: true});
+    // Only return to the footer if the visitor opened the panel there.
+    if (returnToSettings) settings.focus({preventScroll: true});
+    returnToSettings = false;
   }
 
   function openPreferences() {
+    returnToSettings = true;
     panel.hidden = false;
     settings.setAttribute("aria-expanded", "true");
     panel.querySelector("button").focus({preventScroll: true});
@@ -130,7 +134,7 @@
   function mount() {
     const stylesheet = document.createElement("link");
     stylesheet.rel = "stylesheet";
-    stylesheet.href = new URL("analytics.css?v=20261201", scriptUrl).href;
+    stylesheet.href = new URL("analytics.css?v=20261230", scriptUrl).href;
     document.head.appendChild(stylesheet);
 
     settings = document.createElement("button");
@@ -166,7 +170,15 @@
       actions.appendChild(button);
     }
     panel.append(title, description, actions);
-    document.body.append(settings, panel);
+    // The localized product pages already have a dedicated privacy link in their footer nav.
+    const productPrivacy = document.querySelector('footer nav a[href="privacy.html"]');
+    if (productPrivacy) {
+      productPrivacy.after(settings);
+    } else {
+      const footer = document.querySelector("[data-analytics-settings]") || document.querySelector("footer");
+      (footer || document.body).appendChild(settings);
+    }
+    document.body.appendChild(panel);
 
     window.addEventListener("storage", (event) => {
       if (event.key !== storageKey && event.key !== null) return;
@@ -178,6 +190,7 @@
       if (choice === "granted") start();
       else clearCookies();
       panel.hidden = choice !== null;
+      returnToSettings = false;
       settings.setAttribute("aria-expanded", String(choice === null));
     });
 

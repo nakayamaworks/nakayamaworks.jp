@@ -1,4 +1,42 @@
-.nw-analytics-settings,
+.nw-analytics-settings {
+  margin: 0;
+  padding: 4px 0;
+  min-height: 32px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: max(0.75rem, 1em);
+  line-height: 1.6;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+.footer-bottom p.nw-analytics-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: clamp(0.75rem, 3.35vw, 0.875rem);
+  gap: 0 1em;
+}
+.legal-page .footer-bottom {
+  flex-wrap: wrap;
+  align-items: center;
+  row-gap: 8px;
+}
+.legal-page .footer-bottom .nw-analytics-links {
+  color: #adb8be;
+  font-size: 0.75rem;
+}
+.footer-bottom .nw-analytics-links a {
+  white-space: nowrap;
+}
+footer[data-analytics-settings] {
+  padding: 12px 0;
+  text-align: center;
+  font-size: 14px;
+}
 .nw-analytics-panel {
   box-sizing: border-box;
   font-family: system-ui, -apple-system, sans-serif;
@@ -6,18 +44,6 @@
   line-height: 1.6;
   color: #101820;
   background: #fff;
-}
-.nw-analytics-settings {
-  position: fixed;
-  z-index: 990;
-  bottom: 12px;
-  left: 12px;
-  max-width: calc(100vw - 24px);
-  padding: 6px 12px;
-  border: 1px solid #b8c2cc;
-  border-radius: 6px;
-  box-shadow: 0 2px 12px #1018201a;
-  cursor: pointer;
 }
 .nw-analytics-panel {
   position: fixed;
@@ -57,5 +83,5 @@
 .nw-analytics-panel :focus-visible { outline: 3px solid #2c78ad; outline-offset: 3px; }
 .nw-analytics-actions button:hover { background: #e6edf2; }
 @media print {
-  .nw-analytics-settings, .nw-analytics-panel { display: none !important; }
+  footer[data-analytics-settings], .nw-analytics-settings, .nw-analytics-panel { display: none !important; }
 }

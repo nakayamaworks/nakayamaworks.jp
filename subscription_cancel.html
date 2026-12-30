@@ -17,6 +17,7 @@
       padding: 24px;
     }
     .card {
+      box-sizing: border-box;
       width: min(520px, 100%);
       background: rgba(255, 251, 245, 0.96);
       border: 1px solid rgba(23, 52, 45, 0.12);
@@ -35,12 +36,13 @@
       font-weight: 700;
     }
   </style>
-<script defer src="/assets/analytics.js?v=20261201-2"></script>
+<script defer src="/assets/analytics.js?v=20261230"></script>
 </head>
 <body>
   <div class="card">
     <p>解約ページへ移動しています。</p>
     <p>自動で移動しない場合は、<a id="cancel-link" href="#">こちら</a>をクリックしてください。</p>
+    <footer data-analytics-settings></footer>
   </div>
 
   <script>

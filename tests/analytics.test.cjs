@@ -17,21 +17,29 @@ class Element {
   appendChild(child) { this.append(child); return child; }
   setAttribute(key, value) { this.attributes[key] = value; }
   addEventListener(name, handler) { this.listeners[name] = handler; }
-  focus() {}
+  focus() { this.focused = true; }
   querySelector(tag) { return this.children.find(child => child.tagName === tag) || this.children.map(child => child.querySelector?.(tag)).find(Boolean); }
 }
 
-function fixture({href = "https://nakayamaworks.jp/", lang = "ja", saved, blockedStorage = false} = {}) {
+function fixture({href = "https://nakayamaworks.jp/", lang = "ja", saved, blockedStorage = false, productNav = false} = {}) {
   const values = new Map(saved ? [[key, saved]] : []);
+  const footer = new Element("footer");
   const window = {listeners: {}, addEventListener(name, handler) { this.listeners[name] = handler; }};
   const document = {
     head: new Element("head"), body: new Element("body"), documentElement: {lang},
-    currentScript: {src: "https://nakayamaworks.jp/assets/analytics.js?v=20261201"},
+    currentScript: {src: "https://nakayamaworks.jp/assets/analytics.js?v=20261230"},
+    querySelector(selector) {
+      if (productNav && selector === 'footer nav a[href="privacy.html"]') {
+        return {after: element => footer.appendChild(element)};
+      }
+      return !productNav && selector === "[data-analytics-settings]" ? footer : null;
+    },
     readyState: "complete", title: "Nakayama Works", cookie: "_ga=old; _ga_3HKCSYJCX7=old",
     referrer: "https://example.com/from?email=private%40example.com#secret",
     createElement: tag => new Element(tag), listeners: {},
     addEventListener(name, handler) { this.listeners[name] = handler; }
   };
+  document.body.appendChild(footer);
   const localStorage = {
     getItem(key) { if (blockedStorage) throw Error("blocked"); return values.get(key) || null; },
     setItem(key, value) { if (blockedStorage) throw Error("blocked"); values.set(key, value); }
@@ -42,7 +50,7 @@ function fixture({href = "https://nakayamaworks.jp/", lang = "ja", saved, blocke
   const panel = document.body.children.find(element => element.id === "nw-analytics-panel");
   const actions = panel.children.find(element => element.className === "nw-analytics-actions");
   return {
-    window, document, panel, values, context,
+    window, document, panel, footer, settings: footer.querySelector("button"), values, context,
     allow: () => actions.children[1].listeners.click(),
     decline: () => actions.children[0].listeners.click(),
     scripts: () => document.head.children.filter(element => element.tagName === "script"),
@@ -52,6 +60,35 @@ function fixture({href = "https://nakayamaworks.jp/", lang = "ja", saved, blocke
   };
 }
 const granted = () => JSON.stringify({value: "granted", expires: Date.now() + 86400000});
+
+test("the footer reopens preferences without moving focus there on the first choice", () => {
+  const page = fixture();
+  const {settings, panel} = page;
+  assert.equal(settings.textContent, "アクセス解析設定");
+  assert.equal(settings.attributes["aria-controls"], panel.id);
+  page.decline();
+  assert.equal(settings.attributes["aria-expanded"], "false");
+  assert.ok(!settings.focused);
+  settings.listeners.click();
+  assert.equal(panel.hidden, false);
+  assert.equal(settings.attributes["aria-expanded"], "true");
+  page.allow();
+  assert.equal(panel.hidden, true);
+  assert.equal(settings.focused, true);
+  const next = fixture({saved:page.values.get(key), lang:"en"});
+  assert.equal(next.panel.hidden, true);
+  assert.equal(next.settings.textContent, "Analytics settings");
+  next.settings.listeners.click();
+  next.decline();
+  assert.equal(next.window["ga-disable-" + id], true);
+  assert.equal(fixture({saved:next.values.get(key)}).panel.hidden, true);
+});
+
+test("only the consent panel may float above page content", () => {
+  const css = fs.readFileSync(path.join(root, "assets/analytics.css"), "utf8");
+  assert.doesNotMatch(css, /\.nw-analytics-settings[^{]*\{[^}]*position:\s*(?:fixed|sticky|absolute)/);
+  assert.match(css, /\.nw-analytics-panel\s*\{[^}]*position:\s*fixed/);
+});
 
 test("no Google script or events before permission or after declining", () => {
   const page = fixture();
@@ -151,17 +188,27 @@ test("the unlisted recruiting portfolio stays noindex and loads only its local U
 
 test("every public site page outside the unlisted portfolio loads analytics exactly once with a valid localized notice", () => {
   const pages = execFileSync("git", ["ls-files", "-z", "*.html"], {cwd:root, encoding:"utf8"}).split("\0").filter(Boolean);
-  assert.ok(pages.length >= 77);
+  assert.ok(pages.length >= 81);
   for (const name of pages) {
     if (name === portfolioPage) continue; // Separate privacy contract above.
     const html = fs.readFileSync(path.join(root, name), "utf8");
-    assert.equal((html.match(/src="\/assets\/analytics\.js\?v=20261201-2"/g) || []).length, 1, name);
+    const productNav = html.includes('class="product-page"');
+    assert.equal((html.match(/src="\/assets\/analytics\.js\?v=[\d-]+"/g) || []).length, 1, name);
+    if (productNav) {
+      assert.match(html, /<footer\b[^>]*>[\s\S]*?<nav\b[^>]*>[\s\S]*?<a href="privacy\.html">/, name);
+    } else {
+      assert.equal((html.match(/\bdata-analytics-settings\b/g) || []).length, 1, name);
+      assert.ok(html.indexOf("data-analytics-settings") > html.indexOf("<body"), name);
+    }
     assert.ok(html.indexOf("/assets/analytics.js") < html.indexOf("</head>"), name);
     const lang = html.match(/<html lang="([^"]+)"/)[1];
-    const page = fixture({href:"https://nakayamaworks.jp/" + name, lang});
+    const page = fixture({href:"https://nakayamaworks.jp/" + name, lang, productNav});
+    assert.ok(page.settings, name);
     const policyHref = page.panel.children[1].children[0].href;
     const policy = fs.readFileSync(path.join(root, policyHref.split("#")[0]), "utf8");
     assert.ok(policy.includes('id="website-analytics"'), policyHref);
+    assert.ok(policy.includes(page.settings.textContent), policyHref);
+    assert.doesNotMatch(policy, /画面左下|bottom left|links unten|左下角/, policyHref);
   }
 });
 
@@ -170,4 +217,5 @@ test("loading the common module twice does not duplicate the banner or tag", () 
   vm.runInNewContext(code, page.context);
   assert.equal(page.scripts().length, 1);
   assert.equal(page.document.body.children.length, 2);
+  assert.equal(page.footer.children.length, 1);
 });

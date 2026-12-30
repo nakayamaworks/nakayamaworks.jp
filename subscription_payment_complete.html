@@ -17,6 +17,7 @@
       padding: 24px;
     }
     .card {
+      box-sizing: border-box;
       width: min(520px, 100%);
       background: rgba(255, 251, 245, 0.96);
       border: 1px solid rgba(23, 52, 45, 0.12);
@@ -51,7 +52,7 @@
       cursor: pointer;
     }
   </style>
-<script defer src="/assets/analytics.js?v=20261201-2"></script>
+<script defer src="/assets/analytics.js?v=20261230"></script>
 </head>
 <body>
   <div class="card">
@@ -59,6 +60,7 @@
     <p>元の申込ページに、お申し込み完了の詳細が表示されます。</p>
     <p class="note">このタブを閉じてください。</p>
     <button type="button" id="close-tab">タブを閉じる</button>
+    <footer data-analytics-settings></footer>
   </div>
 
   <script>
